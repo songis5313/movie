@@ -1,0 +1,125 @@
+.ranking-slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ranking-slider-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 12px 4px 18px;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(229, 184, 75, 0.35) transparent;
+}
+
+.ranking-slider-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.ranking-slider-track::-webkit-scrollbar-thumb {
+  background: rgba(229, 184, 75, 0.3);
+  border-radius: 999px;
+}
+
+.ranking-slide-item {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ranking-slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(24, 31, 46, 0.85);
+  border: 1px solid var(--border-subtle);
+}
+
+.slide-personal-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold-bright);
+  font-size: 0.92rem;
+}
+
+.slide-personal-score strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.score-max {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.slide-rewatch-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 13, 20, 0.85);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: all var(--transition-fast);
+}
+
+.slider-arrow:hover {
+  background: var(--gold);
+  color: #101217;
+  border-color: var(--gold-bright);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.slider-arrow-left {
+  left: -14px;
+}
+
+.slider-arrow-right {
+  right: -14px;
+}
+
+@media (max-width: 768px) {
+  .ranking-slide-item {
+    flex: 0 0 162px;
+  }
+
+  .slider-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .slider-arrow-left {
+    left: 2px;
+  }
+
+  .slider-arrow-right {
+    right: 2px;
+  }
+}
